@@ -1,0 +1,12 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "omniroute",
+  "version": "1.0.0",
+  "description": "Delegate self-contained work to any model behind a local OmniRoute AI gateway over HTTP, and list the models it serves.",
+  "extensions": {
+    "ai.capy": {
+      "displayName": "OmniRoute",
+      "icon": "icon.svg"
+    }
+  }
+}
