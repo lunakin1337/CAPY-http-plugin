@@ -17,6 +17,7 @@ function parseArgs(argv) {
 const args = parseArgs(process.argv.slice(2));
 const port = String(args.port || 20128);
 const authtoken = args["ngrok-authtoken"] || process.env.NGROK_AUTHTOKEN || "";
+const ngrokBin = args["ngrok-bin"] || process.env.NGROK_BIN || "ngrok";
 
 function out(line = "") {
   process.stdout.write(`${line}\n`);
@@ -51,13 +52,14 @@ async function main() {
     process.exit(1);
   }
 
-  const nh = spawn("ngrok", ["http", port, "--log", "stdout", "--log-format", "logfmt"], {
+  const nh = spawn(ngrokBin, ["http", port, "--log", "stdout", "--log-format", "logfmt"], {
     stdio: "ignore",
     env: { ...process.env, NGROK_AUTHTOKEN: authtoken },
   });
   nh.once("error", (error) => {
     out(`could not start ngrok: ${error.message}`);
-    out("Install it with: winget install Ngrok.Ngrok");
+    out("Install the current agent from https://ngrok.com/download, then pass --ngrok-bin or set NGROK_BIN.");
+    out("The winget package ships an outdated agent that ngrok now refuses (ERR_NGROK_121).");
     process.exit(1);
   });
 
