@@ -37,3 +37,16 @@ Both commands read `OMNIROUTE_BASE_URL` (default `http://localhost:20128`) and `
 - A timeout means routing had to retry upstreams; retry once with a larger `--timeout`, then stop.
 
 The gateway only serves what is configured in its own dashboard at `http://localhost:20128`. A model id in this client's list is not a promise that the upstream behind it answers.
+
+## Importing the models into Capy
+
+Capy has no API for model connections, so nothing — plugin, skill, or script — can add one for the person. A model reaches Capy's picker only through Settings → Models → Add a connection, and for a gateway like this that means **Custom endpoint**, which needs a public `https` URL ending in `/v1`. If the person asks for the models to appear in Capy, they have to create that connection themselves; do not promise otherwise.
+
+`scripts/expose.mjs` removes the rest of the work: it opens an ngrok tunnel to the gateway and prints the exact base URL, the key policy command, and the model ids to paste into the connection form.
+
+```bash
+NGROK_AUTHTOKEN=<token> node scripts/expose.mjs          # prints the tunnel and the paste fields
+node scripts/expose.mjs --port 20128 --ngrok-authtoken <token>
+```
+
+Requirements before the tunnel is safe to leave up: `REQUIRE_API_KEY=true` in the OmniRoute environment, and a key limited by `omniroute keys policy set <id> --allowed-models ... --rate-limit ... --max-cost ...`. Without both, a leaked URL is an open gateway on the person's provider accounts.

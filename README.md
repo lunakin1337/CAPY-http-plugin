@@ -24,6 +24,9 @@ or ask in a thread: "Add the plugin from github.com/<owner>/<repo>".
 ```bash
 node scripts/omni.mjs models
 node scripts/omni.mjs chat --model glm-5.3 --prompt "Summarize this in 3 bullets"
+
+# open a tunnel and print the Custom endpoint fields for Settings -> Models
+NGROK_AUTHTOKEN=<token> node scripts/expose.mjs
 ```
 
 The skill documents when delegating is worth it and what each gateway error means.
